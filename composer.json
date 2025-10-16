@@ -1,0 +1,17 @@
+{
+    "name": "hau-np1/bai01_quanly_sv",
+    "description": "Hien thi danh sach sinh vien",
+    "version": "1.0.0",
+    "autoload": {
+        "psr-4": {
+            "HauNp1\\Bai01QuanlySv\\": "src/"
+            
+        }
+    },
+    "authors": [
+        {
+            "name": "Hau Nguyen"
+        }
+    ],
+    "require": {}
+}
