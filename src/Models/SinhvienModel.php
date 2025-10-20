@@ -92,11 +92,9 @@ class SinhvienModel {
     }
 
     // Thêm sinh viên mới
-    public function addStudent($name, $email, $phone) {
-        $stmt = $this->conn->prepare("INSERT INTO sinhvien (name, email, phone) VALUES (:name, :email, :phone)");
+    public function addStudent($name, $email, $phone, $avatar) {
+        $stmt = $this->conn->prepare("INSERT INTO sinhvien (name, email, phone, avatar) VALUES (:name, :email, :phone, :avatar)");
 
-        
-        
         // Làm sạch dữ liệu
         $name = htmlspecialchars(strip_tags($name));
         $email = htmlspecialchars(strip_tags($email));
@@ -106,6 +104,7 @@ class SinhvienModel {
         $stmt->bindParam(':name', $name);
         $stmt->bindParam(':email', $email);
         $stmt->bindParam(':phone', $phone);
+        $stmt->bindParam(':avatar', $avatar);
 
         if ($stmt->execute()) {
             return true;
@@ -122,15 +121,16 @@ class SinhvienModel {
     }
 
     // HÀM MỚI: Cập nhật thông tin sinh viên
-    public function updateStudent($id, $name, $email, $phone) {
+    public function updateStudent($id, $name, $email, $phone, $avatar) {
         $stmt = $this->conn->prepare(
-            "UPDATE sinhvien SET name = :name, email = :email, phone = :phone WHERE id = :id"
+            "UPDATE sinhvien SET name = :name, email = :email, phone = :phone, avatar = :avatar WHERE id = :id"
         );
 
         // Làm sạch dữ liệu
         $name = htmlspecialchars(strip_tags($name));
         $email = htmlspecialchars(strip_tags($email));
         $phone = htmlspecialchars(strip_tags($phone));
+        $stmt->bindParam(':avatar', $avatar);
 
         // Gán dữ liệu vào câu lệnh
         $stmt->bindParam(':id', $id);
@@ -152,6 +152,25 @@ class SinhvienModel {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Lấy các số liệu thống kê về sinh viên
+     */
+    public function getStatistics() {
+        $sql = "
+            SELECT
+                COUNT(*) AS total_students,
+                SUM(CASE WHEN email LIKE '%@tdu.edu.vn' THEN 1 ELSE 0 END) AS edu_emails,
+                SUM(CASE WHEN phone LIKE '09%' THEN 1 ELSE 0 END) AS sdt_09
+            FROM
+                sinhvien
+        ";
+        
+        $stmt = $this->conn->prepare($sql);
+        $stmt->execute();
+        
+        return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
 }

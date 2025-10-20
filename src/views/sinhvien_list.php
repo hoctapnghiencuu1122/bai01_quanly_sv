@@ -62,16 +62,16 @@
                    value="<?php echo htmlspecialchars($keyword ?? ''); ?>">
             <button type="submit">Tìm kiếm</button>
             <a href="index.php" style="padding: 8px 12px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 3px;">Reset</a>
-        </form>
-    
+            <a href="index.php?action=dashboard" style="padding: 8px 12px; background-color: #17a2b8; color: white; text-decoration: none; border-radius: 3px;">Xem thống kê</a>
+         </form>
         
-
-
-        <form action="index.php?action=add" method="POST">
+        <form action="index.php?action=add" method="POST" enctype="multipart/form-data">
             <h3>Thêm sinh viên mới</h3>
             <input type="text" name="name" placeholder="Họ và Tên" required>
             <input type="email" name="email" placeholder="Email" required>
             <input type="text" name="phone" placeholder="Số điện thoại" required>
+            <label for="avatar">Ảnh đại diện:</label>
+            <input type="file" id="avatar" name="avatar">
             <button type="submit">Thêm mới</button>
         </form>
 
@@ -80,7 +80,7 @@
             <thead>
                 <tr>
                     <th>ID</th>
-                    <th>Họ và Tên</th>
+                    <th>Ảnh đại diện</th><th>Họ và Tên</th>
                     <th>Email</th>
                     <th>Số điện thoại</th>
                     <th>Hành động</th> </tr>
@@ -90,6 +90,13 @@
                 <?php foreach ($students as $student): ?>
                     <tr>
                         <td><?php echo $student['id']; ?></td>
+                        <td>
+                        <?php if (!empty($student['avatar'])): ?>
+                        <img src="uploads/avatars/<?php echo $student['avatar']; ?>" alt="Avatar" width="50" height="50" style="border-radius: 50%;">
+                        <?php else: ?>
+                        <img src="uploads/avatars/default-avatar.png" alt="Avatar" width="50" height="50" style="border-radius: 50%;">
+                            <?php endif; ?>
+                        </td>
                         <td><?php echo htmlspecialchars($student['name']); ?></td>
                         <td><?php echo htmlspecialchars($student['email']); ?></td>
                         <td><?php echo htmlspecialchars($student['phone']); ?></td>
